@@ -1,0 +1,125 @@
+/* Submission layout and quieter background. */
+.suggestion-page--horizon .suggestion-hero-content {
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 112px 0 80px;
+  justify-content: center;
+}
+
+.suggestion-page--horizon .glow-horizon {
+  bottom: -12%;
+}
+
+/* The review panel and its fields enter in a calm sequence. */
+.suggestion-review-dialog[data-open] {
+  animation: review-panel-enter .38s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.suggestion-review-dialog[data-closed] {
+  animation: review-panel-exit .22s ease-in both;
+}
+
+.suggestion-review-dialog[data-open] .suggestion-review-heading,
+.suggestion-review-dialog[data-open] .suggestion-review-form .form-field,
+.suggestion-review-dialog[data-open] .suggestion-review-form .suggestion-next,
+.suggestion-review-dialog[data-open] .suggestion-review-success {
+  animation: review-field-enter .48s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.suggestion-review-dialog[data-open] .suggestion-review-form .form-field:nth-child(1) { animation-delay: .06s; }
+.suggestion-review-dialog[data-open] .suggestion-review-form .form-field:nth-child(2) { animation-delay: .12s; }
+.suggestion-review-dialog[data-open] .suggestion-review-form .suggestion-next { animation-delay: .18s; }
+
+.suggestion-review-dialog .suggestion-fields-row { gap: 22px; }
+.suggestion-review-dialog .form-field { margin-bottom: 24px; }
+.suggestion-review-dialog .suggestion-next { margin-top: 2px; }
+
+@keyframes review-panel-enter {
+  from { opacity: 0; translate: -50% calc(-50% + 18px); scale: .975; }
+  to { opacity: 1; translate: -50% -50%; scale: 1; }
+}
+
+@keyframes review-panel-exit {
+  from { opacity: 1; translate: -50% -50%; scale: 1; }
+  to { opacity: 0; translate: -50% calc(-50% + 8px); scale: .985; }
+}
+
+@keyframes review-field-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Library interactions use matching, slightly slower transitions. */
+.app-shell:not(.app-shell--suggest) .library-sidebar .nav-item {
+  transition: background-color .38s ease, border-color .38s ease, color .38s ease;
+}
+
+.app-shell:not(.app-shell--suggest) .library-sidebar .sidebar-categories .resource-tabs-trigger {
+  transition: background-color .42s cubic-bezier(.22, 1, .36, 1),
+              color .42s cubic-bezier(.22, 1, .36, 1),
+              border-color .42s ease;
+}
+
+.app-shell:not(.app-shell--suggest) .save-footer {
+  transition: background-color .36s ease, border-color .36s ease, color .36s ease, box-shadow .36s ease !important;
+}
+
+.app-shell:not(.app-shell--suggest) .resource-avatar {
+  border-color: rgba(255, 255, 255, .16);
+}
+
+.app-shell:not(.app-shell--suggest) .resource-card[data-scroll-reveal] {
+  opacity: 0 !important;
+  transform: translateY(18px) !important;
+  transition: opacity .68s cubic-bezier(.22, 1, .36, 1),
+              transform .68s cubic-bezier(.22, 1, .36, 1),
+              border-color .42s ease,
+              box-shadow .42s ease !important;
+}
+
+.app-shell:not(.app-shell--suggest) .resource-card[data-scroll-reveal].is-revealed {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+}
+
+.app-shell:not(.app-shell--suggest) .resource-card[data-scroll-reveal].is-revealed:hover {
+  border-color: #8e8e9a !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .22) !important;
+  transform: translateY(-3px) !important;
+}
+
+@media (max-width: 640px) {
+  .suggestion-page--horizon .suggestion-hero-content {
+    min-height: 100svh;
+    padding: 100px 0 64px;
+  }
+
+  .suggestion-review-dialog[data-open] { animation-name: review-sheet-enter; }
+  .suggestion-review-dialog[data-closed] { animation-name: review-sheet-exit; }
+  .suggestion-review-dialog { translate: 0 0; }
+  .suggestion-review-dialog .suggestion-fields-row { gap: 0; }
+}
+
+@keyframes review-sheet-enter {
+  from { opacity: 0; translate: 0 28px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes review-sheet-exit {
+  from { opacity: 1; translate: 0 0; }
+  to { opacity: 0; translate: 0 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suggestion-review-dialog[data-open],
+  .suggestion-review-dialog[data-closed],
+  .suggestion-review-dialog[data-open] .suggestion-review-heading,
+  .suggestion-review-dialog[data-open] .suggestion-review-form .form-field,
+  .suggestion-review-dialog[data-open] .suggestion-review-form .suggestion-next,
+  .suggestion-review-dialog[data-open] .suggestion-review-success { animation: none; }
+
+  .app-shell:not(.app-shell--suggest) .resource-card[data-scroll-reveal],
+  .app-shell:not(.app-shell--suggest) .save-footer,
+  .app-shell:not(.app-shell--suggest) .library-sidebar .nav-item,
+  .app-shell:not(.app-shell--suggest) .library-sidebar .sidebar-categories .resource-tabs-trigger { transition: none !important; }
+}

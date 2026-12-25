@@ -4,7 +4,7 @@ Resource Index is an English, dark-first discovery library for useful design and
 
 ## Start here
 
-For project purpose, product decisions, architecture, current behavior, known limitations, and a section-by-section handoff, read [docs/PROJECT_HANDOFF.md](docs/PROJECT_HANDOFF.md) first. It is the current onboarding document and supersedes older research notes where implementation has changed.
+For project purpose, product decisions, architecture, current behavior, known limitations, and a section-by-section handoff, read [`docs/PROJECT_HANDOFF.md`](docs/PROJECT_HANDOFF.md) first. It is the current onboarding document and supersedes older research notes where implementation has changed.
 
 ## Current state
 
@@ -46,6 +46,7 @@ pnpm build
 - `drizzle/`: SQLite/D1 schema migrations.
 - `tests/`: automated pure-logic tests.
 - `public/research/`: research and product artifacts available to the prototype.
-- `public/logos/`, `public/previews/`, `public/fonts/`: image and font assets.
 
 Do not commit `.env*`, `.dev.vars*`, credentials, production database exports, or other private data. Account-specific Sites hosting metadata should be created separately in the destination account and is intentionally not required to compile the source.
+- public/logos/ and public/previews/ contain image assets.
+- The public repository omits owner-supplied YekanBakh font files until redistribution rights are confirmed. Persian docs use installed system fonts as a fallback.

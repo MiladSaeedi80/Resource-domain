@@ -1,0 +1,523 @@
+/* A single dark palette for the browse, saved, detail, and notes routes. */
+body:has(.app-shell:not(.app-shell--suggest)) {
+  background: #09090c;
+}
+
+.app-shell:not(.app-shell--suggest) {
+  --background: #09090c;
+  --foreground: #f5f5f7;
+  --border: #292a31;
+  --line: #292a31;
+  --ink: #f5f5f7;
+  --muted: #a0a2af;
+  --primary: #f5f5f7;
+  color: #f5f5f7;
+  background: #09090c;
+  letter-spacing: .012em;
+}
+
+.app-shell:not(.app-shell--suggest) h1,
+.app-shell:not(.app-shell--suggest) h2,
+.app-shell:not(.app-shell--suggest) h3,
+.app-shell:not(.app-shell--suggest) .wordmark {
+  color: #f7f7f9;
+  letter-spacing: .005em;
+}
+
+.app-shell:not(.app-shell--suggest) button,
+.app-shell:not(.app-shell--suggest) a,
+.app-shell:not(.app-shell--suggest) input {
+  letter-spacing: .014em;
+}
+
+.app-shell:not(.app-shell--suggest) .topbar {
+  background: #09090c;
+  border-bottom: 1px solid #292a31;
+  backdrop-filter: none;
+}
+
+.app-shell:not(.app-shell--suggest) .brand-symbol {
+  background: #f5f5f7;
+  color: #09090c;
+  border-radius: 10px;
+}
+
+.app-shell:not(.app-shell--suggest) .workspace {
+  background: #0c0c10;
+}
+
+/* Sidebar: wide rail, edge-aligned rows, quiet rules and a clear active state. */
+.app-shell:not(.app-shell--suggest) .sidebar.library-sidebar {
+  width: 100%;
+  margin: 0;
+  box-sizing: border-box;
+  justify-self: stretch;
+  padding: 34px 20px 24px;
+  background: #08080b;
+  border-right: 1px solid #292a31;
+  border-bottom: 0;
+}
+
+.app-shell:not(.app-shell--suggest) .library-sidebar .sidebar-stack > .nav-label {
+  display: none;
+}
+
+.app-shell:not(.app-shell--suggest) .library-sidebar .shiny-cta.nav-suggest,
+.app-shell:not(.app-shell--suggest) .library-sidebar .shiny-cta.nav-suggest:hover,
+.app-shell:not(.app-shell--suggest) .library-sidebar .shiny-cta.nav-suggest:focus-visible {
+  height: 48px;
+  min-height: 48px;
+  margin: 0 !important;
+  border: 1px solid #f4f4f6;
+  border-radius: 9px;
+  background: #f4f4f6;
+  color: #111116;
+  box-shadow: none;
+  font-size: 13px;
+  font-weight: 700;
+  transform: none;
+  animation: none;
+}
+
+.app-shell:not(.app-shell--suggest) .library-sidebar .shiny-cta.nav-suggest:hover {
+  background: #dedee3;
+  border-color: #dedee3;
+}
+
+.app-shell:not(.app-shell--suggest) .library-sidebar .sidebar-stack > nav {
+  margin: 16px 0 0;
+  gap: 0;
+}
+
+.app-shell:not(.app-shell--suggest) .library-sidebar .nav-item {
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #62636d;
+  border-radius: 9px;
+  background: transparent;
+  color: #e8e8ec;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.app-shell:not(.app-shell--suggest) .library-sidebar .nav-item:hover,
+.app-shell:not(.app-shell--suggest) .library-sidebar .nav-item.active {
+  border-color: #aaaab3;
+  background: #1b1b21;
+  color: #fff;
+}
+
+.app-shell:not(.app-shell--suggest) .library-sidebar .nav-item span,
+.app-shell:not(.app-shell--suggest) .library-sidebar .nav-item.active span {
+  margin-left: auto;
+  background: transparent;
+  color: #a5a5af;
+  font-size: 12px;
+}
+
+.app-shell:not(.app-shell--suggest) .library-sidebar .sidebar-categories {
+  margin: 42px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.app-shell:not(.app-shell--suggest) .library-sidebar .sidebar-categories .nav-label {
+  display: block;
+  margin: 0 0 12px;
+  padding: 0 14px;
+  color: #f0f0f3;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: .018em;
+}
+
+.app-shell:not(.app-shell--suggest) .library-sidebar .sidebar-categories .resource-category-tabs,
+.app-shell:not(.app-shell--suggest) .library-sidebar .sidebar-categories .resource-tabs-list {
+  width: 100%;
+  min-width: 0;
+  padding: 0 !important;
+  gap: 0;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent;
+}
+
+.app-shell:not(.app-shell--suggest) .library-sidebar .sidebar-categories .resource-tabs-trigger {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  height: 58px;
+  padding: 0 14px;
+  justify-content: flex-start;
+  gap: 11px;
+  border: 0;
+  border-bottom: 1px solid #28282e;
+  border-radius: 0;
+  background: transparent;
+  color: #a8a8b2;
+  font-size: 13px;
+  font-weight: 400;
+  text-align: left;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+.app-shell:not(.app-shell--suggest) .library-sidebar .sidebar-categories .resource-tabs-trigger:first-of-type {
+  border-top: 1px solid #28282e;
+}
+
+.app-shell:not(.app-shell--suggest) .library-sidebar .sidebar-categories .resource-tabs-trigger + .resource-tabs-trigger {
+  border-top: 0;
+}
+
+.app-shell:not(.app-shell--suggest) .library-sidebar .sidebar-categories .resource-tabs-trigger:hover,
+.app-shell:not(.app-shell--suggest) .library-sidebar .sidebar-categories .resource-tabs-trigger[aria-selected="true"] {
+  background: #1d1d22;
+  color: #fff;
+}
+
+.app-shell:not(.app-shell--suggest) .library-sidebar .sidebar-categories .resource-tabs-trigger[aria-selected="true"] {
+  font-weight: 600;
+}
+
+.app-shell:not(.app-shell--suggest) .library-sidebar .sidebar-categories .resource-tabs-trigger[aria-selected="true"]::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 2px;
+  background: #f5f5f7;
+}
+
+.app-shell:not(.app-shell--suggest) .library-sidebar .sidebar-categories .resource-tabs-count,
+.app-shell:not(.app-shell--suggest) .library-sidebar .sidebar-categories .resource-tabs-trigger[aria-selected="true"] .resource-tabs-count {
+  margin-left: auto;
+  color: #8e8e99;
+  font-size: 12px;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-shell:not(.app-shell--suggest) .library-sidebar .side-note,
+.app-shell:not(.app-shell--suggest) .library-sidebar .sidebar-foot {
+  color: #8f909b;
+  border-color: #292a31;
+}
+
+/* Browse controls and cards. */
+.app-shell:not(.app-shell--suggest) .page-heading .subheading,
+.app-shell:not(.app-shell--suggest) .subheading,
+.app-shell:not(.app-shell--suggest) .project-brief .brief-lead {
+  color: #a3a5b0;
+}
+
+.app-shell:not(.app-shell--suggest) .page-heading h1,
+.app-shell:not(.app-shell--suggest) .detail-top h1 {
+  letter-spacing: .004em;
+}
+
+.app-shell:not(.app-shell--suggest) .search-box,
+.app-shell:not(.app-shell--suggest) .search-box:hover,
+.app-shell:not(.app-shell--suggest) .search-box:focus-within {
+  border: 1px solid #373840;
+  background: #17171d;
+  color: #e9e9ed;
+}
+
+.app-shell:not(.app-shell--suggest) .search-box:focus-within {
+  border-color: #aaaab3;
+  box-shadow: 0 0 0 3px rgba(255,255,255,.08) !important;
+}
+
+.app-shell:not(.app-shell--suggest) .search-box svg,
+.app-shell:not(.app-shell--suggest) .filter-select-trigger svg {
+  color: #a5a5af;
+}
+
+.app-shell:not(.app-shell--suggest) .search-box input {
+  color: #f4f4f6;
+}
+
+.app-shell:not(.app-shell--suggest) .search-box input::placeholder {
+  color: #82838d;
+}
+
+.app-shell:not(.app-shell--suggest) .filter-select-trigger,
+.app-shell:not(.app-shell--suggest) .filter-select-trigger:hover,
+.app-shell:not(.app-shell--suggest) .filter-select-trigger:focus-visible,
+.app-shell:not(.app-shell--suggest) .filter-select-trigger[aria-expanded="true"] {
+  height: 64px !important;
+  border: 1px solid #373840 !important;
+  background: #17171d !important;
+  color: #e9e9ed !important;
+  box-shadow: none !important;
+}
+
+.app-shell:not(.app-shell--suggest) .filter-select-trigger:hover,
+.app-shell:not(.app-shell--suggest) .filter-select-trigger[aria-expanded="true"] {
+  border-color: #8b8c96 !important;
+}
+
+.filter-select-content {
+  border: 1px solid #373840 !important;
+  background: #1b1b21 !important;
+  color: #f4f4f6 !important;
+}
+
+.filter-select-content [data-slot="select-item"] {
+  color: #e5e5ea !important;
+  transition: background-color .18s ease, color .18s ease;
+}
+
+.filter-select-content [data-slot="select-item"]:focus,
+.filter-select-content [data-slot="select-item"]:hover,
+.filter-select-content [data-slot="select-item"][data-highlighted],
+.filter-select-content [data-slot="select-item"][data-selected] {
+  background: #303037 !important;
+  color: #fff !important;
+}
+
+.filter-select-content [data-slot="select-item"] > div,
+.filter-select-content [data-slot="select-item"] span {
+  color: inherit !important;
+}
+
+.filter-select-content [data-slot="select-item-indicator"] {
+  color: #fff !important;
+}
+
+.app-shell:not(.app-shell--suggest) .resource-card {
+  border: 1px solid #2d2d35 !important;
+  background: #15151a !important;
+}
+
+.app-shell:not(.app-shell--suggest) .resource-card:hover {
+  border-color: #666671 !important;
+}
+
+.app-shell:not(.app-shell--suggest) .card-content,
+.app-shell:not(.app-shell--suggest) .resource-card--icons .card-content,
+.app-shell:not(.app-shell--suggest) .resource-card--colors .card-content,
+.app-shell:not(.app-shell--suggest) .resource-card--inspiration .card-content {
+  background: #15151a !important;
+}
+
+.app-shell:not(.app-shell--suggest) .card-content .title-row h2 {
+  color: #f5f5f7;
+  letter-spacing: .005em;
+}
+
+.app-shell:not(.app-shell--suggest) .card-content .resource-description {
+  color: #a4a4ae;
+}
+
+.app-shell:not(.app-shell--suggest) .resource-avatar {
+  border: 1px solid #34343c;
+  background: #f5f5f7;
+}
+
+.app-shell:not(.app-shell--suggest) .resource-facts {
+  border: 1px solid #34343c;
+  background: #1e1e24;
+}
+
+.app-shell:not(.app-shell--suggest) .resource-facts > span + span {
+  border-left: 1px solid #34343c;
+}
+
+.app-shell:not(.app-shell--suggest) .resource-facts b {
+  color: #f2f2f5;
+}
+
+.app-shell:not(.app-shell--suggest) .resource-facts small {
+  color: #9696a2;
+}
+
+.app-shell:not(.app-shell--suggest) .card-content .card-footer {
+  border-top: 1px solid #34343c;
+}
+
+.app-shell:not(.app-shell--suggest) .save-footer,
+.app-shell:not(.app-shell--suggest) .save-footer:hover {
+  border: 1px solid #65656e !important;
+  background: transparent !important;
+  color: #f2f2f5 !important;
+  box-shadow: none !important;
+}
+
+.app-shell:not(.app-shell--suggest) .save-footer:hover {
+  border-color: #f5f5f7 !important;
+  background: #25252c !important;
+}
+
+.app-shell:not(.app-shell--suggest) .card-footer .flow-button.explore-link,
+.app-shell:not(.app-shell--suggest) .card-footer .flow-button.explore-link:hover {
+  border: 1px solid #f3f3f5;
+  background: #f3f3f5 !important;
+  color: #121216 !important;
+}
+
+.app-shell:not(.app-shell--suggest) .card-footer .flow-button.explore-link > span[aria-hidden="true"] {
+  background: #d5d5dc;
+}
+
+.app-shell:not(.app-shell--suggest) .card-footer .flow-button.explore-link:hover {
+  border-color: #dedee4;
+}
+
+.app-shell:not(.app-shell--suggest) .card-like {
+  border: 1px solid rgba(255,255,255,.6);
+}
+
+/* Saved, detail and notes share the same surfaces and monochrome actions. */
+.app-shell:not(.app-shell--suggest) .collection-heading,
+.app-shell:not(.app-shell--suggest) .detail-main,
+.app-shell:not(.app-shell--suggest) .decision-panel,
+.app-shell:not(.app-shell--suggest) .empty-state,
+.app-shell:not(.app-shell--suggest) .source-block,
+.app-shell:not(.app-shell--suggest) .prototype-note {
+  border: 1px solid #303038;
+  background: #16161c;
+  color: #eeeef1;
+  box-shadow: none;
+}
+
+.app-shell:not(.app-shell--suggest) .source-block {
+  background: #222229;
+}
+
+.app-shell:not(.app-shell--suggest) .decision-panel > p,
+.app-shell:not(.app-shell--suggest) .info-block > p,
+.app-shell:not(.app-shell--suggest) .source-block p,
+.app-shell:not(.app-shell--suggest) .editorial-caption,
+.app-shell:not(.app-shell--suggest) .fact-list dt,
+.app-shell:not(.app-shell--suggest) .collection-heading span,
+.app-shell:not(.app-shell--suggest) .prototype-note {
+  color: #a4a4ae;
+}
+
+.app-shell:not(.app-shell--suggest) .info-block + .info-block,
+.app-shell:not(.app-shell--suggest) .workspace-footer {
+  border-top: 1px solid #303038;
+}
+
+.app-shell:not(.app-shell--suggest) .primary-link,
+.app-shell:not(.app-shell--suggest) .primary-link:hover,
+.app-shell:not(.app-shell--suggest) .empty-state button,
+.app-shell:not(.app-shell--suggest) .collection-heading button {
+  border: 1px solid #f2f2f5;
+  background: #f2f2f5;
+  color: #111116;
+  box-shadow: none;
+}
+
+.app-shell:not(.app-shell--suggest) .secondary-link,
+.app-shell:not(.app-shell--suggest) .decision-panel .full-width {
+  border: 1px solid #65656e;
+  background: transparent;
+  color: #f2f2f5;
+}
+
+.app-shell:not(.app-shell--suggest) .back-link,
+.app-shell:not(.app-shell--suggest) .source-block a,
+.app-shell:not(.app-shell--suggest) .related a,
+.app-shell:not(.app-shell--suggest) .result-meta button {
+  color: #e2e2e7;
+}
+
+.app-shell:not(.app-shell--suggest) .project-brief {
+  color: #e7e7eb;
+}
+
+.app-shell:not(.app-shell--suggest) .project-brief .eyebrow {
+  color: #a8a8b2;
+}
+
+.app-shell:not(.app-shell--suggest) .brief-banner,
+.app-shell:not(.app-shell--suggest) .brief-grid article,
+.app-shell:not(.app-shell--suggest) .document-links a {
+  border: 1px solid #303038;
+  background: #16161c;
+  color: #eeeef1;
+}
+
+.app-shell:not(.app-shell--suggest) .competitor-list article,
+.app-shell:not(.app-shell--suggest) .related,
+.app-shell:not(.app-shell--suggest) .related > a {
+  border-color: #303038;
+}
+
+.app-shell:not(.app-shell--suggest) .competitor-list a {
+  color: #f4f4f6;
+}
+
+.app-shell:not(.app-shell--suggest) .competitor-list p,
+.app-shell:not(.app-shell--suggest) .related > p,
+.app-shell:not(.app-shell--suggest) .fine-print {
+  color: #a4a4ae;
+}
+
+/* The save dialog is portaled outside the app shell. */
+body:has(.app-shell:not(.app-shell--suggest)) [data-slot="dialog-overlay"] {
+  background: rgba(0,0,0,.72);
+}
+
+body:has(.app-shell:not(.app-shell--suggest)) .save-dialog {
+  border: 1px solid #393941;
+  background: #1b1b21;
+  color: #f3f3f5;
+  box-shadow: 0 28px 80px rgba(0,0,0,.4);
+  letter-spacing: .012em;
+}
+
+body:has(.app-shell:not(.app-shell--suggest)) .save-dialog [data-slot="dialog-description"] {
+  color: #a5a5ae;
+}
+
+body:has(.app-shell:not(.app-shell--suggest)) .save-dialog input {
+  border: 1px solid #50505a;
+  background: #25252d;
+  color: #f5f5f7;
+}
+
+body:has(.app-shell:not(.app-shell--suggest)) .save-dialog input:focus {
+  border-color: #dedee4;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255,255,255,.12);
+}
+
+body:has(.app-shell:not(.app-shell--suggest)) .save-dialog [data-slot="button"]:not([data-slot="dialog-close"]) {
+  border: 1px solid #f2f2f5;
+  background: #f2f2f5;
+  color: #111116;
+}
+
+body:has(.app-shell:not(.app-shell--suggest)) .save-dialog [data-slot="dialog-close"] {
+  color: #f3f3f5;
+}
+
+@media (max-width: 1180px) {
+  .app-shell:not(.app-shell--suggest) .sidebar.library-sidebar {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}
+
+@media (max-width: 760px) {
+  .app-shell:not(.app-shell--suggest) .sidebar.library-sidebar {
+    padding: 16px 14px 20px;
+    border-right: 0;
+    border-bottom: 1px solid #292a31;
+  }
+
+  .app-shell:not(.app-shell--suggest) .library-sidebar .sidebar-categories {
+    margin-top: 26px !important;
+  }
+
+  .app-shell:not(.app-shell--suggest) .filter-select-trigger,
+  .app-shell:not(.app-shell--suggest) .filter-select-trigger:hover,
+  .app-shell:not(.app-shell--suggest) .filter-select-trigger:focus-visible,
+  .app-shell:not(.app-shell--suggest) .filter-select-trigger[aria-expanded="true"] {
+    height: 58px !important;
+  }
+}

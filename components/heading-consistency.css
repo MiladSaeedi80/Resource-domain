@@ -1,0 +1,12 @@
+:root{--page-title-tracking:-.025em}
+.app-shell:not(.app-shell--suggest) .page-heading h1,
+.app-shell:not(.app-shell--suggest) .detail-top h1,
+.app-shell:not(.app-shell--suggest) .project-brief h1,
+.app-shell--saved .saved-hero h1,
+.app-shell--suggest .suggestion-minimal-heading h1{
+  letter-spacing:var(--page-title-tracking)!important;
+}
+.app-shell--suggest .suggestion-title-text{background:none;color:inherit;-webkit-text-fill-color:initial}
+.app-shell--suggest .suggestion-title-text .split-text{display:inline}
+.app-shell--suggest .suggestion-title-text .split-text__char{background:linear-gradient(180deg,#fff 5%,#f0eef4 48%,#a7a4b0 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.app-shell--saved .saved-hero h1 .split-text__char:last-child{color:#b48cfa}

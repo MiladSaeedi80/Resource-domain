@@ -1,0 +1,272 @@
+/* Final hierarchy and atmosphere for the one-link submission screen. */
+.suggestion-hero-nav {
+  grid-template-columns: 1fr auto;
+}
+
+.suggestion-hero-content {
+  padding-top: clamp(190px, 22vh, 285px);
+}
+
+.suggestion-page--horizon .suggestion-minimal-heading h1 {
+  letter-spacing: -.04em;
+}
+
+.suggestion-page--horizon {
+  letter-spacing: .018em;
+}
+
+.suggestion-page--horizon .suggestion-minimal-heading > p:last-child,
+.suggestion-page--horizon .suggestion-url-field > label,
+.suggestion-page--horizon .suggestion-url-control input,
+.suggestion-page--horizon .suggestion-url-control button,
+.suggestion-page--horizon .suggestion-details input,
+.suggestion-page--horizon .suggestion-details textarea,
+.suggestion-page--horizon .suggestion-details label {
+  letter-spacing: .018em;
+}
+
+.suggestion-title-text {
+  display: inline-block;
+  background: linear-gradient(180deg, #fff 5%, #f0eef4 48%, #a7a4b0 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.suggestion-flame {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  transform-origin: 50% 80%;
+  animation: suggestion-flame 2.6s ease-in-out infinite;
+}
+
+.suggestion-intro-pill .suggestion-flame svg {
+  position: absolute;
+  inset: 0;
+  width: 22px;
+  height: 22px;
+  animation: none;
+}
+
+.suggestion-intro-pill .suggestion-flame-outline {
+  color: #a97559;
+  fill: rgba(255, 139, 79, .05);
+}
+
+.suggestion-intro-pill .suggestion-flame-fill {
+  color: #ffbd7e;
+  fill: #ff8d49;
+  transition: clip-path .3s cubic-bezier(.22, 1, .36, 1);
+}
+
+.suggestion-flame[data-active="true"] {
+  filter: drop-shadow(0 0 6px rgba(255, 136, 66, .3));
+}
+
+@keyframes suggestion-flame {
+  0%, 100% { transform: translateY(0) rotate(-4deg) scale(1); opacity: .9; }
+  50% { transform: translateY(-3px) rotate(4deg) scale(1.08); opacity: 1; }
+}
+
+.suggestion-page--horizon .suggestion-title-hand {
+  height: 1em;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transform: translateY(3px) rotate(-15deg);
+}
+
+.suggestion-page--horizon .suggestion-atmosphere i {
+  opacity: .38;
+}
+
+.suggestion-atmosphere::after {
+  position: absolute;
+  top: -20%;
+  left: -8%;
+  width: 65%;
+  height: 76%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(205, 202, 216, .12) 0%, rgba(164, 155, 182, .045) 37%, transparent 70%);
+  filter: blur(52px);
+  content: "";
+}
+
+.suggestion-page--horizon .suggestion-url-control .analyze-button-wrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  border-radius: 16px;
+}
+
+.suggestion-page--horizon .suggestion-url-control {
+  gap: 20px;
+}
+
+.suggestion-page--horizon .suggestion-url-control input,
+.suggestion-page--horizon .suggestion-url-control button,
+.suggestion-page--horizon .suggestion-details input,
+.suggestion-page--horizon .suggestion-details textarea,
+.suggestion-page--horizon .suggestion-details [data-slot="native-select-wrapper"],
+.suggestion-page--horizon .suggestion-details [data-slot="native-select"],
+.suggestion-page--horizon .suggestion-next button,
+.suggestion-page--horizon .suggestion-confirmed button,
+.suggestion-page--horizon .suggestion-browse-link {
+  border-radius: 16px;
+}
+
+.suggestion-page--horizon .suggestion-hero-nav > .suggestion-browse-link {
+  border-radius: 16px;
+}
+
+.suggestion-page--horizon .analyze-button-wrap > button {
+  width: 100%;
+}
+
+.suggestion-page--horizon .analyze-button-wrap > button:disabled {
+  border-color: #3a3941;
+  background: #232329;
+  box-shadow: inset 0 1px rgba(255, 255, 255, .025);
+  color: #9998a3;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.suggestion-page--horizon .analyze-tooltip {
+  position: absolute;
+  z-index: 8;
+  right: 50%;
+  top: calc(100% + 10px);
+  bottom: auto;
+  width: max-content;
+  max-width: min(260px, 80vw);
+  padding: 9px 12px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 9px;
+  background: #292630;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .34);
+  color: #f4f1f7;
+  font-size: 12px;
+  line-height: 1.35;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(50%, 5px);
+  transition: opacity .18s ease, transform .18s ease;
+}
+
+.suggestion-page--horizon .analyze-button-wrap:hover .analyze-tooltip,
+.suggestion-page--horizon .analyze-button-wrap:focus-visible .analyze-tooltip {
+  opacity: 1;
+  transform: translate(50%, 0);
+}
+
+.suggestion-page--horizon .analyze-button-wrap:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, .7);
+  outline-offset: 3px;
+}
+
+@media (max-width: 760px) {
+  .suggestion-hero-nav {
+    grid-template-columns: 1fr auto;
+  }
+
+  .suggestion-hero-content {
+    padding-top: 175px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .suggestion-flame {
+    animation: none;
+  }
+
+  .suggestion-intro-pill .suggestion-flame-fill {
+    transition: none;
+  }
+
+  .suggestion-page--horizon .analyze-tooltip {
+    transition: none;
+  }
+}
+
+body:has(.suggestion-review-dialog) [data-slot="dialog-overlay"] {
+  background: rgba(3, 3, 8, .72);
+  backdrop-filter: blur(9px);
+}
+
+.suggestion-review-dialog {
+  z-index: 60;
+  display: block;
+  width: min(620px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(760px, calc(100dvh - 48px));
+  overflow: auto;
+  padding: 32px;
+  border: 1px solid rgba(255,255,255,.13);
+  border-radius: 24px;
+  background: linear-gradient(145deg, #1c1725, #0f0c15 74%);
+  box-shadow: 0 32px 100px rgba(0,0,0,.6), inset 0 1px rgba(255,255,255,.05);
+  color: #f7f5fa;
+  letter-spacing: .018em;
+}
+
+.suggestion-review-dialog [data-slot="dialog-close"] {
+  top: 22px;
+  right: 22px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+  color: #e6e0ee;
+}
+
+.suggestion-review-heading { padding-right: 40px; }
+.suggestion-review-kicker { color: #b99dce; font-size: 11px; font-weight: 700; letter-spacing: .16em; }
+.suggestion-review-heading [data-slot="dialog-title"],
+.suggestion-review-success [data-slot="dialog-title"] { margin: 10px 0; font-size: 30px; font-weight: 750; line-height: 1.1; letter-spacing: -.025em; }
+.suggestion-review-heading [data-slot="dialog-description"],
+.suggestion-review-success [data-slot="dialog-description"] { color: #aaa3b6; font-size: 14px; line-height: 1.55; }
+.suggestion-review-url { display: block; overflow: hidden; margin-top: 20px; padding: 12px 14px; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; background: rgba(255,255,255,.04); color: #d3cddd; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+.suggestion-review-form .suggestion-details { margin-top: 24px; }
+.suggestion-review-dialog .suggestion-fields-row { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); gap: 16px; }
+.suggestion-review-dialog .form-field { min-width: 0; margin-bottom: 18px; }
+.suggestion-review-dialog .form-field label { display: block; margin-bottom: 8px; color: #e8e3ef; font-size: 13px; font-weight: 650; }
+.suggestion-review-dialog .form-field input,
+.suggestion-review-dialog .form-field textarea,
+.suggestion-review-dialog [data-slot="native-select-wrapper"] { width: 100%; border: 1px solid rgba(255,255,255,.13); border-radius: 16px; background: rgba(255,255,255,.055); color: #f7f5fa; box-shadow: inset 0 1px rgba(255,255,255,.035); }
+.suggestion-review-dialog .form-field input,
+.suggestion-review-dialog [data-slot="native-select-wrapper"] { height: 52px; }
+.suggestion-review-dialog [data-slot="native-select"] { height: 50px!important; color: #f7f5fa!important; }
+.suggestion-review-dialog .form-field textarea { min-height: 112px; resize: vertical; }
+.suggestion-review-dialog .form-field input:focus,
+.suggestion-review-dialog .form-field textarea:focus,
+.suggestion-review-dialog [data-slot="native-select-wrapper"]:focus-within { border-color: #b6a2d7; outline: 2px solid rgba(182,162,215,.18); }
+.suggestion-review-dialog .suggestion-next { margin-top: 8px; }
+.suggestion-review-dialog .suggestion-next button,
+.suggestion-success-actions button { width: 100%; height: 54px; border: 1px solid #f8f7fb; border-radius: 16px; background: #f8f7fb; color: #18131f; font-weight: 700; }
+.suggestion-review-dialog .suggestion-next button:disabled { opacity: .62; }
+.suggestion-review-error { margin: 0 0 14px; color: #ffc7ac; font-size: 13px; }
+.suggestion-review-success { padding: 20px 4px 4px; text-align: center; }
+.suggestion-success-icon { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 18px; border: 1px solid rgba(157,232,183,.25); border-radius: 18px; background: rgba(65,170,107,.14); color: #9de8b7; }
+.suggestion-success-actions { display: grid; gap: 12px; margin-top: 28px; }
+.suggestion-success-actions a { display: flex; justify-content: center; align-items: center; gap: 7px; height: 48px; border: 1px solid rgba(255,255,255,.15); border-radius: 16px; color: #f7f5fa; text-decoration: none; }
+
+@media (max-width: 640px) {
+  .suggestion-review-dialog {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    width: 100vw;
+    max-width: none;
+    max-height: min(88dvh, 820px);
+    padding: 22px 20px calc(22px + env(safe-area-inset-bottom));
+    border-radius: 24px 24px 0 0;
+    transform: none;
+  }
+  .suggestion-review-dialog::before { display: block; width: 38px; height: 4px; margin: -7px auto 20px; border-radius: 999px; background: rgba(255,255,255,.28); content: ""; }
+  .suggestion-review-heading [data-slot="dialog-title"], .suggestion-review-success [data-slot="dialog-title"] { font-size: 25px; }
+  .suggestion-review-dialog .suggestion-fields-row { grid-template-columns: 1fr; gap: 0; }
+}
